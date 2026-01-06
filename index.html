@@ -2,84 +2,143 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Wait…</title>
+<title>A Moment</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
-body {
-  margin: 0;
-  height: 100vh;
-  background: black;
-  color: #00ffcc;
-  font-family: monospace;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
 }
-#box {
-  text-align: center;
-  max-width: 90%;
+.scene{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  opacity:0;
+  transition:opacity 2s ease, transform 2s ease;
 }
-.glitch {
-  font-size: 2.5em;
-  animation: glitch 1s infinite;
+.active{opacity:1;transform:scale(1);}
+.hidden{transform:scale(1.1);}
+
+/* SCENE 1 — STARS */
+#scene1{
+  background:black;
+  color:white;
 }
-@keyframes glitch {
-  0% {text-shadow: 2px 2px red;}
-  50% {text-shadow: -2px -2px blue;}
-  100% {text-shadow: 2px -2px green;}
+.stars{
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:radial-gradient(white 1px, transparent 1px);
+  background-size:50px 50px;
+  animation:moveStars 60s linear infinite;
 }
-button {
-  padding: 10px 20px;
-  margin-top: 20px;
-  background: transparent;
-  border: 1px solid #00ffcc;
-  color: #00ffcc;
-  cursor: pointer;
-  font-size: 1em;
+@keyframes moveStars{
+  from{transform:translate(0,0);}
+  to{transform:translate(-50%, -50%);}
 }
-button:hover {
-  background: #00ffcc;
-  color: black;
+
+/* SCENE 2 — CITY */
+#scene2{
+  background:linear-gradient(to top,#0f2027,#203a43,#2c5364);
+  color:#eee;
 }
+.city{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:35%;
+  background:
+    repeating-linear-gradient(
+      to right,
+      #111 0px,#111 40px,
+      #222 40px,#222 60px
+    );
+}
+
+/* SCENE 3 — FINAL */
+#scene3{
+  background:radial-gradient(circle,#1e1e2f,#000);
+  color:white;
+}
+.glow{
+  font-size:2.5em;
+  text-shadow:0 0 20px #7f7fff;
+}
+p{font-size:1.2em;max-width:80%;}
+
 </style>
 </head>
 
 <body>
-<div id="box">
-  <div id="content" class="glitch">404 — Page Not Found</div>
+
+<div id="scene1" class="scene active">
+  <div class="stars"></div>
+  <p>Some days are ordinary…</p>
+</div>
+
+<div id="scene2" class="scene hidden">
+  <div class="city"></div>
+  <p>But some days change everything.</p>
+</div>
+
+<div id="scene3" class="scene hidden">
+  <div>
+    <div class="glow" id="name">Happy Birthday</div>
+    <p id="type"></p>
+  </div>
 </div>
 
 <script>
-setTimeout(() => {
-  document.getElementById("content").classList.remove("glitch");
-  document.getElementById("content").innerHTML =
-    "Just kidding…<br><br><button onclick='unlock()'>Unlock Message</button>";
-}, 3000);
+const scenes=[
+  document.getElementById("scene1"),
+  document.getElementById("scene2"),
+  document.getElementById("scene3")
+];
 
-function unlock() {
-  const text = [
-    "Hey…",
-    "I didn’t want to wish you like everyone else.",
-    "So I made this.",
-    "Because you’re not ordinary.",
-    "",
-    "Today matters.",
-    "YOU matter.",
-    "",
-    "Happy Birthday 🎂",
-    "— someone who cares more than words can say."
-  ];
-  let i = 0;
-  document.getElementById("content").innerHTML = "";
-  const interval = setInterval(() => {
-    if (i < text.length) {
-      document.getElementById("content").innerHTML += text[i] + "<br>";
-      i++;
-    } else {
-      clearInterval(interval);
-    }
-  }, 900);
+let index=0;
+
+function nextScene(){
+  scenes[index].classList.remove("active");
+  scenes[index].classList.add("hidden");
+  index++;
+  if(index<scenes.length){
+    scenes[index].classList.add("active");
+  }
 }
+setTimeout(nextScene,4000);
+setTimeout(nextScene,8000);
+
+const message=[
+  "I didn’t want to send a message.",
+  "I wanted to create a moment.",
+  "",
+  "Because you are not just another date on the calendar.",
+  "",
+  "Today belongs to you.",
+  "",
+  "Happy Birthday ✨"
+];
+
+let i=0;
+function typeText(){
+  if(i<message.length){
+    document.getElementById("type").innerHTML+=message[i]+"<br>";
+    i++;
+    setTimeout(typeText,900);
+  }
+}
+setTimeout(typeText,9000);
 </script>
+
 </body>
 </html>
+
