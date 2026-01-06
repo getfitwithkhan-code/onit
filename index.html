@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wait…</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: #00ffcc;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+#box {
+  text-align: center;
+  max-width: 90%;
+}
+.glitch {
+  font-size: 2.5em;
+  animation: glitch 1s infinite;
+}
+@keyframes glitch {
+  0% {text-shadow: 2px 2px red;}
+  50% {text-shadow: -2px -2px blue;}
+  100% {text-shadow: 2px -2px green;}
+}
+button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  background: transparent;
+  border: 1px solid #00ffcc;
+  color: #00ffcc;
+  cursor: pointer;
+  font-size: 1em;
+}
+button:hover {
+  background: #00ffcc;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+<div id="box">
+  <div id="content" class="glitch">404 — Page Not Found</div>
+</div>
+
+<script>
+setTimeout(() => {
+  document.getElementById("content").classList.remove("glitch");
+  document.getElementById("content").innerHTML =
+    "Just kidding…<br><br><button onclick='unlock()'>Unlock Message</button>";
+}, 3000);
+
+function unlock() {
+  const text = [
+    "Hey…",
+    "I didn’t want to wish you like everyone else.",
+    "So I made this.",
+    "Because you’re not ordinary.",
+    "",
+    "Today matters.",
+    "YOU matter.",
+    "",
+    "Happy Birthday 🎂",
+    "— someone who cares more than words can say."
+  ];
+  let i = 0;
+  document.getElementById("content").innerHTML = "";
+  const interval = setInterval(() => {
+    if (i < text.length) {
+      document.getElementById("content").innerHTML += text[i] + "<br>";
+      i++;
+    } else {
+      clearInterval(interval);
+    }
+  }, 900);
+}
+</script>
+</body>
+</html>
